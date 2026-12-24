@@ -1,1 +1,0 @@
-import{v as e}from"./lookWorker-DO4Elze0.js";const t=-30*Math.PI/180,n=[0,e,2.05];Math.atan2(n[0],n[2])+t;export{t as n,n as t};
