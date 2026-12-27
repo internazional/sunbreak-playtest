@@ -1,0 +1,529 @@
+{
+ "scan": {
+  "zinc": {
+   "metres": 1.12,
+   "tone": 0.611,
+   "relief": 0.2948,
+   "axis": [
+    0.0433,
+    -0.0052,
+    -0.0755
+   ],
+   "colour": [
+    0.3921,
+    0.4394,
+    0.4171
+   ],
+   "rough": 0.7053,
+   "high": 0.139,
+   "size": 1024,
+   "bytes": 925800,
+   "sha256": "f2dd0366c8d9f724",
+   "from": {
+    "page": "https://polyhaven.com/a/corrugated_iron",
+    "licence": "CC0",
+    "by": "Jenelle van Heerden, Dimitrios Savva",
+    "md5": "fb7cfe9f978589b8e3d1155a859fed46"
+   }
+  },
+  "cast": {
+   "metres": 2.16,
+   "tone": 1.2463,
+   "relief": 0.5416,
+   "axis": [
+    0.0701,
+    -0.0135,
+    -0.073
+   ],
+   "colour": [
+    0.2623,
+    0.227,
+    0.159
+   ],
+   "rough": 0.7725,
+   "high": 0.749,
+   "size": 1024,
+   "bytes": 695990,
+   "sha256": "60644d71bc6f7e2f",
+   "from": {
+    "page": "https://polyhaven.com/a/concrete_wall_007",
+    "licence": "CC0",
+    "by": "Dario Barresi, Rico Cilliers, Charlotte Baglioni",
+    "md5": "0805d124f36cc6c8408b66e4c49b8c50"
+   }
+  },
+  "plate": {
+   "metres": 2.0,
+   "tone": 1.223,
+   "relief": 0.0445,
+   "axis": [
+    0.2102,
+    -0.0485,
+    -0.141
+   ],
+   "colour": [
+    0.0865,
+    0.0641,
+    0.046
+   ],
+   "rough": 0.6721,
+   "high": 0.29,
+   "size": 1024,
+   "bytes": 735853,
+   "sha256": "f040423d58d5059a",
+   "from": {
+    "page": "https://polyhaven.com/a/metal_plate_02",
+    "licence": "CC0",
+    "by": "Rob Tuytel",
+    "md5": "519b43cf88b4b6ea74bd259e976f2170"
+   }
+  },
+  "coat": {
+   "metres": 1.0,
+   "tone": 0.826,
+   "relief": 0.0829,
+   "axis": [
+    0.177,
+    -0.0261,
+    -0.2623
+   ],
+   "colour": [
+    0.0185,
+    0.0464,
+    0.0725
+   ],
+   "rough": 0.272,
+   "high": 0.123,
+   "size": 1024,
+   "bytes": 392655,
+   "sha256": "e3d8b78fee34780a",
+   "from": {
+    "page": "https://polyhaven.com/a/blue_metal_plate, https://polyhaven.com/a/green_metal_rust",
+    "licence": "CC0",
+    "by": "Rob Tuytel",
+    "md5": "6189f7c443f0b7767d3e046f021b5495"
+   }
+  },
+  "quarry": {
+   "metres": 1.8,
+   "tone": 2.0623,
+   "relief": 1.5439,
+   "axis": [
+    0.2792,
+    -0.0663,
+    -0.1649
+   ],
+   "colour": [
+    0.0908,
+    0.063,
+    0.0369
+   ],
+   "rough": 0.8157,
+   "high": 7.459,
+   "size": 1024,
+   "bytes": 782186,
+   "sha256": "8a541178488759b5",
+   "from": {
+    "page": "https://polyhaven.com/a/quarry_wall_02",
+    "licence": "CC0",
+    "by": "Dimitrios Savva",
+    "md5": "2c8072f6752e7ad39827fc1fe32b2cd4"
+   }
+  },
+  "basalt": {
+   "metres": 2.0,
+   "tone": 1.8633,
+   "relief": 0.9055,
+   "axis": [
+    0.1188,
+    -0.0208,
+    -0.1435
+   ],
+   "colour": [
+    0.0578,
+    0.0497,
+    0.0369
+   ],
+   "rough": 0.8196,
+   "high": 4.384,
+   "size": 1024,
+   "bytes": 1005113,
+   "sha256": "695d7fc6ea258202",
+   "from": {
+    "page": "https://polyhaven.com/a/seaside_rock",
+    "licence": "CC0",
+    "by": "Dimitrios Savva",
+    "md5": "f70bd6084c9b634daaea40b0cee34c20"
+   }
+  },
+  "basalt_trodden": {
+   "metres": 2.0,
+   "tone": 1.688,
+   "relief": 0.5944,
+   "axis": [
+    0.1166,
+    -0.0205,
+    -0.1403
+   ],
+   "colour": [
+    0.059,
+    0.0505,
+    0.0372
+   ],
+   "rough": 0.6289,
+   "high": 2.367,
+   "size": 1024,
+   "bytes": 721397,
+   "sha256": "70f63728d892c982",
+   "from": {
+    "page": "https://polyhaven.com/a/seaside_rock",
+    "licence": "CC0",
+    "by": "Dimitrios Savva",
+    "md5": "f70bd6084c9b634daaea40b0cee34c20"
+   }
+  },
+  "dawn": {
+   "metres": 1.5,
+   "tone": 1.6609,
+   "relief": 0.5572,
+   "axis": [
+    0.0977,
+    -0.0228,
+    -0.0605
+   ],
+   "colour": [
+    0.1739,
+    0.1408,
+    0.1063
+   ],
+   "rough": 0.5137,
+   "high": 0.802,
+   "size": 1024,
+   "bytes": 1064015,
+   "sha256": "84c3cee516873ff1",
+   "from": {
+    "page": "https://polyhaven.com/a/rock_01",
+    "licence": "CC0",
+    "by": "Rob Tuytel",
+    "md5": "fd84a894b55e56b17bdfdeec99277f92"
+   }
+  },
+  "soil": {
+   "metres": 2.0,
+   "tone": 1.5925,
+   "relief": 1.4115,
+   "axis": [
+    0.1204,
+    -0.0276,
+    -0.0816
+   ],
+   "colour": [
+    0.1221,
+    0.0823,
+    0.0467
+   ],
+   "rough": 0.9451,
+   "high": 3.84,
+   "size": 1024,
+   "bytes": 885454,
+   "sha256": "5e4accb10dedc480",
+   "from": {
+    "page": "https://polyhaven.com/a/dirt",
+    "licence": "CC0",
+    "by": "Charlotte Baglioni",
+    "md5": "8e6fb7316bca5840c386cb72a3f16c62"
+   }
+  },
+  "asphalt": {
+   "metres": 3.0,
+   "tone": 3.1987,
+   "relief": 1.0088,
+   "axis": [
+    0.0299,
+    -0.0013,
+    -0.0729
+   ],
+   "colour": [
+    0.0944,
+    0.0929,
+    0.0815
+   ],
+   "rough": 0.7829,
+   "high": 1.725,
+   "size": 1024,
+   "bytes": 1148817,
+   "sha256": "40250d1866991079",
+   "from": {
+    "page": "https://polyhaven.com/a/asphalt_02",
+    "licence": "CC0",
+    "by": "Rob Tuytel",
+    "md5": "336af399fd98a39ab986d8b3bf73b4ff"
+   }
+  },
+  "tar": {
+   "metres": 2.0,
+   "tone": 1.983,
+   "relief": 0.6446,
+   "axis": [
+    0.1405,
+    -0.0305,
+    -0.1085
+   ],
+   "colour": [
+    0.0482,
+    0.0395,
+    0.0331
+   ],
+   "rough": 0.8314,
+   "high": 0.986,
+   "size": 1024,
+   "bytes": 1019515,
+   "sha256": "28639aafc65235d2",
+   "from": {
+    "page": "https://polyhaven.com/a/asphalt_pit_lane",
+    "licence": "CC0",
+    "by": "Dimitrios Savva",
+    "md5": "45339b41f99b4b5424882f8b4ae5d908"
+   }
+  },
+  "paving": {
+   "metres": 2.4,
+   "tone": 1.7763,
+   "relief": 0.9476,
+   "axis": [
+    0.09,
+    -0.0174,
+    -0.0997
+   ],
+   "colour": [
+    0.159,
+    0.1384,
+    0.1046
+   ],
+   "rough": 0.7529,
+   "high": 1.483,
+   "size": 1024,
+   "bytes": 997260,
+   "sha256": "ccad49e50ad376f3",
+   "from": {
+    "page": "https://polyhaven.com/a/granular_concrete",
+    "licence": "CC0",
+    "by": "Dario Barresi, Michael Jenkins",
+    "md5": "005d50042c9d61cf9da9c71ce882e45f"
+   }
+  },
+  "caststone": {
+   "metres": 2.0,
+   "tone": 2.392,
+   "relief": 0.5413,
+   "axis": [
+    0.2995,
+    -0.0674,
+    -0.2151
+   ],
+   "colour": [
+    0.1683,
+    0.1356,
+    0.0908
+   ],
+   "rough": 0.5176,
+   "high": 1.023,
+   "size": 1024,
+   "bytes": 927294,
+   "sha256": "51e4ac8cfd1c12b0",
+   "from": {
+    "page": "https://polyhaven.com/a/concrete_floor_01",
+    "licence": "CC0",
+    "by": "Rob Tuytel",
+    "md5": "bde1be20188bbec1d3970f37ee210ca1"
+   }
+  },
+  "gravel": {
+   "metres": 2.0,
+   "tone": 2.2159,
+   "relief": 3.7813,
+   "axis": [
+    0.0976,
+    -0.0082,
+    -0.1994
+   ],
+   "colour": [
+    0.0723,
+    0.0723,
+    0.0685
+   ],
+   "rough": 0.7804,
+   "high": 10.041,
+   "size": 1024,
+   "bytes": 847049,
+   "sha256": "98615d05909870b8",
+   "from": {
+    "page": "https://polyhaven.com/a/gravel_stones",
+    "licence": "CC0",
+    "by": "Amal Kumar",
+    "md5": "f7a7720d37b7ca217936850cf87ab00d"
+   }
+  },
+  "debris": {
+   "metres": 2.0,
+   "tone": 1.4032,
+   "relief": 3.4774,
+   "axis": [
+    0.5975,
+    -0.1476,
+    -0.2969
+   ],
+   "colour": [
+    0.2961,
+    0.2462,
+    0.1946
+   ],
+   "rough": 0.8588,
+   "high": 13.3,
+   "size": 1024,
+   "bytes": 728857,
+   "sha256": "cb61f6b9f0ca1c1a",
+   "from": {
+    "page": "https://polyhaven.com/a/concrete_debris",
+    "licence": "CC0",
+    "by": "Amal Kumar",
+    "md5": "e180527f2807ce7762c254553924d9c5"
+   }
+  }
+ },
+ "ai": {
+  "rust": {
+   "metres": 1.0,
+   "tone": 2.2535,
+   "relief": 0.5602,
+   "axis": [
+    0.6386,
+    -0.1652,
+    -0.2429
+   ],
+   "colour": [
+    0.0841,
+    0.0329,
+    0.0207
+   ],
+   "rough": 0.8002,
+   "high": 0.65,
+   "size": 1024,
+   "bytes": 1050110,
+   "sha256": "f348cc195665d174",
+   "from": {
+    "page": "rusty_steel.png",
+    "licence": "ours",
+    "by": "image model, ordered for this game",
+    "md5": "4f64e9d4b77cb2bbdcb291ac2ea49d5d"
+   }
+  },
+  "stone": {
+   "metres": 1.5,
+   "tone": 2.3742,
+   "relief": 0.4967,
+   "axis": [
+    0.042,
+    0.0066,
+    -0.1895
+   ],
+   "colour": [
+    0.027,
+    0.0272,
+    0.0257
+   ],
+   "rough": 0.5506,
+   "high": 0.989,
+   "size": 1024,
+   "bytes": 1213397,
+   "sha256": "1c76097de288d522",
+   "from": {
+    "page": "black_stone.png",
+    "licence": "ours",
+    "by": "image model, ordered for this game",
+    "md5": "8091897448dfa5eda38ddd0d660d8595"
+   }
+  },
+  "ember": {
+   "metres": 1.5,
+   "tone": 0.5385,
+   "relief": 0.6369,
+   "axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "colour": [
+    0.0116,
+    0.0123,
+    0.0135
+   ],
+   "rough": 0.5999,
+   "high": 0.821,
+   "line": true,
+   "size": 1024,
+   "bytes": 888648,
+   "sha256": "42a769b95a9184ce",
+   "from": {
+    "page": "ember_stone.png",
+    "licence": "ours",
+    "by": "image model, ordered for this game",
+    "md5": "68e9e0e4e09d5d9f42ee82b6c240cc9c"
+   }
+  }
+ },
+ "made": {
+  "bronze": {
+   "metres": 1.0,
+   "tone": 1.3782,
+   "relief": 0.3005,
+   "axis": [
+    0.0651,
+    -0.0093,
+    -0.0952
+   ],
+   "colour": [
+    0.0366,
+    0.0304,
+    0.0271
+   ],
+   "rough": 0.4133,
+   "high": 2.027,
+   "size": 1024,
+   "bytes": 478577,
+   "sha256": "1a1de097574f1707",
+   "from": {
+    "page": "hammered_bronze.png (colour and patina only; its shape is calculated)",
+    "licence": "ours",
+    "by": "image model, ordered for this game",
+    "md5": "5801967069359b36916db3996be2709a"
+   }
+  },
+  "bronze_old": {
+   "metres": 1.0,
+   "tone": 1.5916,
+   "relief": 0.2438,
+   "axis": [
+    0.2147,
+    -0.0371,
+    -0.2642
+   ],
+   "colour": [
+    0.0369,
+    0.0284,
+    0.0227
+   ],
+   "rough": 0.5846,
+   "high": 1.501,
+   "size": 1024,
+   "bytes": 590396,
+   "sha256": "6792d888647789c1",
+   "from": {
+    "page": "hammered_bronze.png (colour and patina only; its shape is calculated)",
+    "licence": "ours",
+    "by": "image model, ordered for this game",
+    "md5": "5801967069359b36916db3996be2709a"
+   }
+  }
+ }
+}
