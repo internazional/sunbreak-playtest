@@ -1,10 +1,10 @@
-// tools/techtree/types.ts
-var e = (e) => e.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), t = (e) => e.replace(/[&<>"]/g, (e) => `&#${e.charCodeAt(0)};`);
-function n(e, n, r = "") {
-	let i = e.icons[n];
-	return i ? `<svg class="ic ${r}" viewBox="0 0 ${i.grid} ${i.grid}" aria-hidden="true">${i.layers.map(([n, r]) => `<path class="i-${t(n)}" ${i.palette?.[n] ? `style="fill:${t(i.palette[n])}"` : `fill="${t(e.palette[n] ?? "#fff")}"`} d="${t(r)}"/>`).join("")}</svg>` : "";
+// tools/techtree/page/picture.ts
+var e = (e) => e.replace(/[&<>"]/g, (e) => `&#${e.charCodeAt(0)};`);
+function t(t, n, r = "") {
+	let i = t.icons[n];
+	return i ? `<svg class="ic ${r}" viewBox="0 0 ${i.grid} ${i.grid}" aria-hidden="true">${i.layers.map(([n, r]) => `<path class="i-${e(n)}" ${i.palette?.[n] ? `style="fill:${e(i.palette[n])}"` : `fill="${e(t.palette[n] ?? "#fff")}"`} d="${e(r)}"/>`).join("")}</svg>` : "";
 }
-function r(e, t, n) {
+function n(e, t, n) {
 	e.width = e.height = n;
 	let r = e.getContext("2d");
 	if (!r) return;
@@ -18,7 +18,7 @@ function r(e, t, n) {
 	for (let [e, ...n] of t) e !== "g" && (e === "=" ? r[n[0]] = a(n[1]) : typeof r[e] == "function" && r[e](...n));
 }
 // tools/techtree/page/card.ts
-function i(e, t = {}, ...n) {
+function r(e, t = {}, ...n) {
 	let r = document.createElement(e);
 	for (let [e, n] of Object.entries(t)) n != null && n !== !1 && (e === "html" ? r.innerHTML = String(n) : e.startsWith("on") ? r.addEventListener(e.slice(2), n) : r.setAttribute(e === "cls" ? "class" : e, n === !0 ? "" : String(n)));
 	let i = (e) => {
@@ -26,16 +26,16 @@ function i(e, t = {}, ...n) {
 	};
 	return n.forEach(i), r;
 }
-var a = (e) => (Math.round(e * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }), o = (e, t) => typeof e == "object" ? e[t] : e, s = (e, t) => {
+var i = (e) => (Math.round(e * 100) / 100).toLocaleString("en-GB", { maximumFractionDigits: 2 }), a = (e, t) => typeof e == "object" ? e[t] : e, o = (e, t) => {
 	if (typeof e != "object") return "";
 	let [n, r] = [e[0], e[t]];
 	return r > n ? "▲" : r < n ? "▼" : "";
-}, c = (e) => /^[%\u00d7]/.test(e);
-function l(e, t) {
-	let n = o(e.value, t), r = `${e.sign ?? ""}${typeof n == "number" ? a(n) : n}${e.unit ? (c(e.unit) ? "" : "\xA0") + e.unit : ""}`, l = s(e.value, t);
-	return l ? [i("b", { cls: "up" }, r), i("span", { cls: "was" }, `${l} was ${a(e.value[0])}`)] : i("b", {}, r);
+}, s = (e) => /^[%\u00d7]/.test(e);
+function c(e, t) {
+	let n = a(e.value, t), c = `${e.sign ?? ""}${typeof n == "number" ? i(n) : n}${e.unit ? (s(e.unit) ? "" : "\xA0") + e.unit : ""}`, l = o(e.value, t);
+	return l ? [r("b", { cls: "up" }, c), r("span", { cls: "was" }, `${l} was ${i(e.value[0])}`)] : r("b", {}, c);
 }
-var u = [
+var l = [
 	"I",
 	"II",
 	"III",
@@ -43,54 +43,55 @@ var u = [
 	"V",
 	"VI"
 ];
-function d(e, t) {
-	if (!t.cost) return null;
-	let r = e.plan.race.resources, o = (t, o, s = r[t].name) => i("span", {
+function u(e, n) {
+	if (!n.cost) return null;
+	let a = e.plan.race.resources, o = (n, o, s = a[n].name) => r("span", {
 		cls: "res",
 		title: s
-	}, i("i", { html: n(e.data, r[t].icon) }), i("b", {}, a(o)), i("span", { cls: "sr" }, ` ${s}`));
-	return i("div", { cls: "price" }, o(0, t.cost[0]), t.cost[1] > 0 && o(1, t.cost[1]), t.supply ? o(2, t.supply) : null, t.time !== void 0 && i("span", {
+	}, r("i", { html: t(e.data, a[n].icon) }), r("b", {}, i(o)), r("span", { cls: "sr" }, ` ${s}`));
+	return r("div", { cls: "price" }, o(0, n.cost[0]), n.cost[1] > 0 && o(1, n.cost[1]), n.supply ? o(2, n.supply) : null, n.time !== void 0 && r("span", {
 		cls: "res",
 		title: "Time"
-	}, i("i", { html: n(e.data, "time") }), i("b", {}, `${a(t.time)} s`)));
+	}, r("i", { html: t(e.data, "time") }), r("b", {}, `${i(n.time)} s`)));
 }
-function f(t, n) {
-	let r = t.clips?.[e(n)];
-	if (!r) return null;
-	let i = document.createElement("video"), a = matchMedia("(prefers-reduced-motion:reduce)").matches;
-	return i.className = "film", i.muted = i.loop = i.playsInline = !0, i.autoplay = !a, i.controls = a, i.src = r, i.setAttribute("aria-label", `${n} in the game`), i;
+var d = (e) => e.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+function f(e, t) {
+	let n = e.clips?.[d(t)];
+	if (!n) return null;
+	let r = document.createElement("video"), i = matchMedia("(prefers-reduced-motion:reduce)").matches;
+	return r.className = "film", r.muted = r.loop = r.playsInline = !0, r.autoplay = !i, r.controls = i, r.src = n, r.setAttribute("aria-label", `${t} in the game`), r;
 }
-var p = (e, t) => i("button", {
+var p = (e, t) => r("button", {
 	cls: "chip",
 	type: "button",
 	onclick: (n) => {
 		n.stopPropagation(), e.go(t);
 	}
-}, e.portrait(t, "tiny"), e.plan.nameOf(t)), m = (e, t) => t.map((t) => typeof t == "string" ? p(e, t) : i("span", { cls: "either" }, t.flatMap((t, n) => n ? [i("em", {}, "or"), p(e, t)] : [p(e, t)]))), h = (e, ...t) => i("div", { cls: "row" }, i("span", { cls: "label" }, e), i("div", { cls: "chips" }, ...t));
+}, e.portrait(t, "tiny"), e.plan.nameOf(t)), m = (e, t) => t.map((t) => typeof t == "string" ? p(e, t) : r("span", { cls: "either" }, t.flatMap((t, n) => n ? [r("em", {}, "or"), p(e, t)] : [p(e, t)]))), h = (e, ...t) => r("div", { cls: "row" }, r("span", { cls: "label" }, e), r("div", { cls: "chips" }, ...t));
 function g(e, t) {
-	let n = e.data.nodes[t], r = e.data.nodes, p = e.plan, g = p.race, _ = e.state, v = (e) => p.shown.has(e), y = p.homeOf(t), b = p.before(t).filter((e) => e !== y), x = Object.values(r).filter((e) => v(e.id) && p.homeOf(e.id) === t && e.kind !== "ability"), S = Object.values(r).filter((e) => v(e.id) && e.kind !== "ability" && p.homeOf(e.id) !== t && p.before(e.id).flat().includes(t)), C = e.planned ? {
+	let n = e.data.nodes[t], d = e.data.nodes, p = e.plan, g = p.race, _ = e.state, v = (e) => p.shown.has(e), y = p.homeOf(t), b = p.before(t).filter((e) => e !== y), x = Object.values(d).filter((e) => v(e.id) && p.homeOf(e.id) === t && e.kind !== "ability"), S = Object.values(d).filter((e) => v(e.id) && e.kind !== "ability" && p.homeOf(e.id) !== t && p.before(e.id).flat().includes(t)), C = e.planned ? {
 		name: e.data.plan.names[t],
 		home: e.data.plan.moves[t],
 		needs: e.data.plan.needs[t]
 	} : {}, w = n.kind === "upgrade" ? "Learned at" : n.kind === "ability" ? "Whose" : "Made at", T = n.kind === "ability" ? n.homes.filter(v) : y ? [y, ...n.homes.filter((e) => e !== y && v(e) && !(e in {}) && !C.home)] : [], E = n.status === "planned" ? "Planned: not in the game yet" : n.status === "coming" ? "Its rules are in the game; players are not offered it yet" : "", D = n.needs.filter((e) => typeof e != "string" || !g.spine.includes(e)).map((e) => typeof e == "string" ? p.nameOf(e) : e.map(p.nameOf).join(" or the ")), O = C.home ? `Today it is made in the ${p.nameOf(n.home)}. Planned: the ${p.nameOf(C.home)}.` : C.needs && n.status === "game" ? `Today it needs ${D.length ? `only the ${D.join(" and the ")}` : "no other building"}; the tree shows it as planned.` : "", k = n.figures.filter((e) => !e.note), A = n.figures.filter((e) => e.note);
-	return i("div", { cls: "in" }, i("div", { cls: "top" }, e.portrait(t, "big"), i("div", {}, i("h3", {}, n.name), i("p", { cls: "role" }, n.role, n.armour.length > 0 && ` · ${n.armour.join(", ")}`), d(e, n.ranks && n.ranks.length > 1 ? {} : n))), f(e.data, n.name), E && i("p", { cls: "mark" }, E), O && i("p", { cls: "mark" }, O), n.line && i("p", { cls: "line" }, n.line), n.about && n.about !== n.line && i("p", { cls: "about" }, n.about), k.length > 0 && i("dl", { cls: "figures" }, k.map((e) => i("div", {}, i("dt", {}, e.label), i("dd", {}, l(e, _))))), n.strong.length > 0 && i("dl", { cls: "figures wide" }, n.strong.map((e) => i("div", {}, i("dt", {}, `Against ${e.against}`), i("dd", {}, l({
+	return r("div", { cls: "in" }, r("div", { cls: "top" }, e.portrait(t, "big"), r("div", {}, r("h3", {}, n.name), r("p", { cls: "role" }, n.role, n.armour.length > 0 && ` · ${n.armour.join(", ")}`), u(e, n.ranks && n.ranks.length > 1 ? {} : n))), f(e.data, n.name), E && r("p", { cls: "mark" }, E), O && r("p", { cls: "mark" }, O), n.line && r("p", { cls: "line" }, n.line), n.about && n.about !== n.line && r("p", { cls: "about" }, n.about), k.length > 0 && r("dl", { cls: "figures" }, k.map((e) => r("div", {}, r("dt", {}, e.label), r("dd", {}, c(e, _))))), n.strong.length > 0 && r("dl", { cls: "figures wide" }, n.strong.map((e) => r("div", {}, r("dt", {}, `Against ${e.against}`), r("dd", {}, c({
 		value: e.bonus,
 		sign: "+",
 		unit: "damage"
-	}, _))))), A.length > 0 && i("dl", { cls: "figures wide" }, A.map((e) => i("div", {}, i("dt", {}, e.label), i("dd", {}, l(e, _), i("small", {}, e.note))))), n.levels && i("table", { cls: "levels" }, i("thead", {}, i("tr", {}, [
+	}, _))))), A.length > 0 && r("dl", { cls: "figures wide" }, A.map((e) => r("div", {}, r("dt", {}, e.label), r("dd", {}, c(e, _), r("small", {}, e.note))))), n.levels && r("table", { cls: "levels" }, r("thead", {}, r("tr", {}, [
 		"Level",
 		"Experience",
 		"Health",
 		"Damage",
 		"Learns"
-	].map((e) => i("th", { scope: "col" }, e)))), i("tbody", {}, n.levels.map((e) => i("tr", {}, i("th", { scope: "row" }, String(e.level)), i("td", {}, a(e.xp)), i("td", { cls: s(e.health, _) ? "up" : "" }, a(e.health[_])), i("td", { cls: s(e.damage, _) ? "up" : "" }, a(e.damage[_])), i("td", {}, e.learns.map((e) => r[e]?.name).join(", ") || "–"))))), n.ranks && (n.ranks.length > 1 || n.ranks[0].gives) && i("div", { cls: "ranks" }, n.ranks.map((t, r) => i("div", { cls: "rank" }, i("b", { cls: "num" }, n.ranks.length > 1 ? u[r] : ""), i("div", {}, t.gives && i("div", {}, t.gives), n.ranks.length > 1 && d(e, t), t.needs.filter((e) => r > 0 || !b.includes(e)).length > 0 && i("small", {}, `needs the ${t.needs.map((e) => p.nameOf(e)).join(", ")}`))))), n.has.filter((e) => r[e]).length > 0 && i("div", { cls: "abilities" }, n.has.filter((e) => r[e]).map((t) => {
-		let n = r[t], s = n.figures.filter((e) => ![
+	].map((e) => r("th", { scope: "col" }, e)))), r("tbody", {}, n.levels.map((e) => r("tr", {}, r("th", { scope: "row" }, String(e.level)), r("td", {}, i(e.xp)), r("td", { cls: o(e.health, _) ? "up" : "" }, i(e.health[_])), r("td", { cls: o(e.damage, _) ? "up" : "" }, i(e.damage[_])), r("td", {}, e.learns.map((e) => d[e]?.name).join(", ") || "–"))))), n.ranks && (n.ranks.length > 1 || n.ranks[0].gives) && r("div", { cls: "ranks" }, n.ranks.map((t, i) => r("div", { cls: "rank" }, r("b", { cls: "num" }, n.ranks.length > 1 ? l[i] : ""), r("div", {}, t.gives && r("div", {}, t.gives), n.ranks.length > 1 && u(e, t), t.needs.filter((e) => i > 0 || !b.includes(e)).length > 0 && r("small", {}, `needs the ${t.needs.map((e) => p.nameOf(e)).join(", ")}`))))), n.has.filter((e) => d[e]).length > 0 && r("div", { cls: "abilities" }, n.has.filter((e) => d[e]).map((t) => {
+		let n = d[t], o = n.figures.filter((e) => ![
 			"level",
 			"passive",
 			"gain"
-		].includes(e.key)).map((e) => `${e.label.toLowerCase()} ${e.sign ?? ""}${typeof o(e.value, _) == "number" ? a(o(e.value, _)) : String(o(e.value, _)).toLowerCase()}${e.unit ? `${c(e.unit) ? "" : "\xA0"}${e.unit}` : ""}`);
-		return i("div", { cls: "ability" }, e.portrait(t, "small"), i("div", {}, i("b", {}, n.name), n.level ? i("span", { cls: "from" }, ` from level ${n.level}`) : null, n.learn ? i("span", { cls: "from" }, p.nameOf(n.learn) === n.name ? " has to be learned" : ` learned with ${p.nameOf(n.learn)}`) : null, i("div", {}, n.line), s.length > 0 && i("small", {}, s.join(" · "))));
-	})), T.length > 0 && h(w, m(e, T)), b.length > 0 && h(n.kind === "ability" ? "Learn first" : "Needs", m(e, b)), n.kind === "upgrade" && h("Counts for", n.counts?.length ? m(e, n.counts.filter((e) => r[e] && v(e))) : i("span", {}, "Everybody")), n.upgrades.filter(v).length > 0 && h("Upgrades", m(e, n.upgrades.filter(v))), x.length > 0 && h("Makes", m(e, x.map((e) => e.id))), S.length > 0 && h("Opens", m(e, S.map((e) => e.id))), g.states.some((e) => e.building === t) && h("Lifts you to", i("span", {}, g.states.filter((e) => e.building === t).map((e) => `${e.name}, with ${a(e.share)}% of the map held for ${e.hold} s`).join("; "))), C.name && i("p", { cls: "mark" }, `Will be called ${C.name}.`), n.source && i("p", { cls: "source" }, `Written in ${n.source}`));
+		].includes(e.key)).map((e) => `${e.label.toLowerCase()} ${e.sign ?? ""}${typeof a(e.value, _) == "number" ? i(a(e.value, _)) : String(a(e.value, _)).toLowerCase()}${e.unit ? `${s(e.unit) ? "" : "\xA0"}${e.unit}` : ""}`);
+		return r("div", { cls: "ability" }, e.portrait(t, "small"), r("div", {}, r("b", {}, n.name), n.level ? r("span", { cls: "from" }, ` from level ${n.level}`) : null, n.learn ? r("span", { cls: "from" }, p.nameOf(n.learn) === n.name ? " has to be learned" : ` learned with ${p.nameOf(n.learn)}`) : null, r("div", {}, n.line), o.length > 0 && r("small", {}, o.join(" · "))));
+	})), T.length > 0 && h(w, m(e, T)), b.length > 0 && h(n.kind === "ability" ? "Learn first" : "Needs", m(e, b)), n.kind === "upgrade" && h("Counts for", n.counts?.length ? m(e, n.counts.filter((e) => d[e] && v(e))) : r("span", {}, "Everybody")), n.upgrades.filter(v).length > 0 && h("Upgrades", m(e, n.upgrades.filter(v))), x.length > 0 && h("Makes", m(e, x.map((e) => e.id))), S.length > 0 && h("Opens", m(e, S.map((e) => e.id))), g.states.some((e) => e.building === t) && h("Lifts you to", r("span", {}, g.states.filter((e) => e.building === t).map((e) => `${e.name}, with ${i(e.share)}% of the map held for ${e.hold} s`).join("; "))), C.name && r("p", { cls: "mark" }, `Will be called ${C.name}.`), n.source && r("p", { cls: "source" }, `Written in ${n.source}`));
 }
 // tools/techtree/page/court.ts
 var _ = (e) => {
@@ -696,30 +697,30 @@ function ne(e, t, n) {
 }
 // tools/techtree/page/style.ts
 var re = "\n:host{display:block;container-type:inline-size}\n*{box-sizing:border-box;min-width:0}\n.tt,.card{--sans:\"Segoe UI\",system-ui,sans-serif;font:16px/1.45 var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}\n.tt{position:relative;background:var(--bg);overflow:clip}\n@container (min-width:1750px){.tt{font-size:18px}}@container (min-width:2300px){.tt{font-size:20.5px}}\nh2,h3,p,dl,dd{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:inherit}\n.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}\n:focus-visible{outline:2px solid var(--accent);outline-offset:3px}\n.ic{display:block;width:100%;height:100%;overflow:visible}.i-team{fill:var(--cloth)}\n\n/* ---- the head */\nheader{position:relative;isolation:isolate;padding:1.6em 1.7em 1.5em;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.9em 2em;align-items:end;min-height:13.5em}\n.scene{position:absolute;inset:0;z-index:-1;overflow:hidden}.scene svg{position:absolute;inset:0;width:100%;height:100%}\n.scene::after{content:\"\";position:absolute;inset:0;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 90%,transparent),color-mix(in srgb,var(--bg) 72%,transparent) 17%,transparent 42%),linear-gradient(transparent 55%,var(--bg))}\nh2{font:var(--title);letter-spacing:var(--title-space,0);text-shadow:0 2px 16px var(--bg),0 0 3px var(--bg)}\n.stamp{color:var(--ink2);font-size:.875em;margin-top:.25em;text-shadow:0 0 6px var(--bg),0 0 3px var(--bg)}.warn{color:var(--up)}\n.switches{display:flex;gap:1.1em;align-items:center;justify-content:flex-end;align-self:start}\n.races{display:flex;background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--edge);border-radius:var(--round)}\n.race{padding:.5em 1.1em;font:var(--label);color:var(--ink2);border-radius:var(--round)}.race:hover{color:var(--ink)}\n.race[aria-pressed=true]{background:var(--chosen);color:var(--chosen-ink)}\n.plans{display:flex;align-items:center;gap:.6em;font-size:.95em;padding:.4em .8em;background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--edge);border-radius:var(--round)}\n.plans i{width:2.3em;height:1.2em;border:1px solid var(--ink2);border-radius:1em;position:relative}.plans i::after{content:\"\";position:absolute;left:.18em;top:.16em;width:.75em;height:.75em;border-radius:50%;background:var(--ink2);transition:transform .16s}\n.plans[aria-checked=true] i{background:var(--chosen);border-color:var(--accent)}.plans[aria-checked=true] i::after{transform:translateX(1.05em);background:var(--chosen-ink)}\n.states{grid-column:1/-1;display:flex;gap:.7em;justify-content:flex-end}\n.state{display:flex;gap:.75em;align-items:center;padding:.45em 1em .45em .5em;background:color-mix(in srgb,var(--bg) 90%,transparent);border:1px solid var(--edge);border-radius:var(--round);color:var(--ink2);transition:border-color .15s,color .15s}\n.state:hover{border-color:var(--accent);color:var(--ink)}.state[aria-pressed=true]{border-color:var(--accent);color:var(--ink);box-shadow:inset 0 0 0 1px var(--accent)}\n.state b{display:block;font:var(--label);line-height:1.2}.state small{font-size:.84em;color:var(--ink2);white-space:nowrap}.window{width:2.1em;height:3em;flex:none}.window svg{width:100%;height:100%;display:block}\n.state:not([aria-pressed=true]) .window{opacity:.62}\n\n/* ---- the left side */\n.body{display:grid;grid-template-columns:16.4em minmax(0,1fr);gap:0 1.1em;padding:.4em 1.7em 0;align-items:start}\n.rest{display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:0 1.6em;font-size:.94em;padding-top:.6em}\naside{font-size:.94em;padding-top:.6em}:is(aside,.rest) section{padding:.8em 1em .85em;border-top:1px solid var(--edge);border-radius:2px}aside section:first-child,.rest section{border-top:0}\n:is(aside,.rest) h3{font:var(--label);font-size:1.16em;color:var(--ink);display:flex;gap:.55em;align-items:center;margin-bottom:.4em}:is(aside,.rest) h3 i{width:1.5em;height:1.5em;flex:none}\n:is(aside,.rest) p{color:var(--ink2);text-wrap:pretty}.now{background:var(--now);border:1px solid var(--edge)!important}.mechanic{cursor:default;transition:background .15s}.mechanic:hover,.mechanic:focus-visible{background:var(--now)}\n.figures{display:grid;grid-template-columns:1fr 1fr;gap:0 1.3em;margin-top:.55em}.figures>div{display:flex;justify-content:space-between;align-items:baseline;gap:.2em .8em;padding:.22em 0;border-bottom:1px solid var(--hair)}\n.figures.wide{grid-template-columns:minmax(0,1fr)}.figures.wide>div{flex-wrap:wrap}.figures dt{color:var(--ink2)}.figures dd{text-align:right;margin-left:auto}.figures b{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}.figures small{color:var(--ink2);font-size:.92em;line-height:1.3}.figures dd small{display:block}:is(aside,.rest) .figures{margin-top:.4em;gap:0}:is(aside,.rest) .figures>div{padding:.16em 0}:is(aside,.rest) .figures.wide>div{flex-wrap:nowrap}:is(aside,.rest) dt{color:var(--ink)}:is(aside,.rest) dd{flex:none}\n.up{color:var(--up)!important}.was{display:block;font-size:.88em;color:var(--ink2);white-space:nowrap}\n\n/* ---- the tree */\n.tree{position:relative;isolation:isolate;--narrow:0;padding-bottom:1em}\n.lines{position:absolute;inset:0;pointer-events:none}.lines svg{display:block;overflow:visible}\n.line,.halo{fill:none;stroke-linejoin:round}.halo{stroke:var(--bed);stroke-width:6}.line{stroke:var(--line);stroke-width:1.8}.line.spine{stroke-width:4;stroke:var(--line-strong)}\n.line.needs{stroke:var(--need);stroke-width:1.8;stroke-dasharray:1 5;stroke-linecap:round;stroke-width:2.6}.end{fill:var(--line-strong)}.end.needs{fill:var(--need)}\n.line.lit{stroke:var(--lit);stroke-width:3.2;filter:drop-shadow(0 0 5px var(--lit))}.line.lit.spine{stroke-width:5}.end.lit{fill:var(--lit)}.or circle{fill:var(--bed);stroke:var(--need);stroke-width:1.5}.or text{text-anchor:middle;font:600 .84em var(--sans);fill:var(--need-ink)}\n.lighting .lines>svg>g:first-child{opacity:.35}\n.band{position:relative;display:grid;grid-template-columns:10.2em minmax(0,1fr);gap:0 2.8em;padding:2.5em .7em 2.4em .7em;background:var(--bed);border:1px solid var(--edge);border-bottom-width:0;}\n.band:last-of-type{border-bottom-width:1px}.band:nth-of-type(even){background:var(--bed)}.lines{z-index:1}.spine,.field{position:relative;z-index:2}\n.spine{display:flex;flex-direction:column;align-items:center}.stage{position:absolute;top:-2.05em;left:0;font:var(--label);font-size:.95em;color:var(--ink2)}\n.field{display:flex;flex-wrap:wrap;gap:2.4em 1.5em;align-items:flex-start;align-content:flex-start}\n.block{display:flex;gap:.6em;align-items:flex-start;max-width:100%}.groups{display:flex;gap:1em .8em;align-items:flex-start;flex-wrap:wrap}\n.group{position:relative;display:flex;gap:.9em;padding:1.45em 0 0;align-items:flex-start}.group.more{padding:1.45em .7em .7em;border:1.5px dashed color-mix(in srgb,var(--need) 60%,transparent);border-radius:var(--round)}\n.with{position:absolute;top:-.72em;left:.6em;padding:0 .45em;background:var(--bed);color:var(--need-ink);font-size:.84em;line-height:1.4;white-space:nowrap}\n.units{display:flex;gap:1em .55em;flex-wrap:wrap}.upgrades{display:grid;grid-auto-flow:column;grid-template-rows:repeat(var(--rows),auto);gap:.5em .9em}\n\n.node{position:relative;display:flex;transition:opacity .15s}.node:focus-visible{outline:0}.node:focus-visible .plate,.node.a:focus-visible{filter:brightness(1.35) drop-shadow(0 0 4px var(--accent))}\n.plate{position:relative;display:grid;place-items:center;flex:none;clip-path:var(--shape);background:var(--metal);isolation:isolate;transition:filter .15s}.plate::before{content:\"\";position:absolute;inset:var(--rim,2px);z-index:-1;clip-path:var(--shape);background:var(--glass)}\n.node:hover .plate{filter:brightness(1.18)}.foot{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--bed);padding:.32em .15em .3em;line-height:1.2}\n.name{font:var(--name);text-wrap:balance}.strength{display:grid;justify-items:center;font-size:.84em;color:var(--ink2);font-variant-numeric:tabular-nums;margin-top:.18em;white-space:nowrap}.vs{display:flex;gap:.65em}.unseen{visibility:hidden;height:0;overflow:hidden}.v{display:inline-flex;align-items:center;gap:.25em}.v i{display:inline-flex;font-style:normal}.gl{width:.8em;height:.8em;fill:currentColor;opacity:.75}.tri{font-size:.7em}\n.b{flex-direction:column;align-items:center;width:7.6em}.b .foot{width:max-content;max-width:8.2em}.b .plate{width:7.5em;height:8.5em;--rim:2.5px}.b .art{width:5.1em;height:5.1em;margin-top:1.5em}.b .name{font-size:1.02em}\n.b.main{width:10.2em}.b.main .plate{width:9.8em;height:11.4em;--rim:3.5px}.b.main .art{width:6.7em;height:6.7em;margin-top:2em}.b.main .name{font-size:1.14em}.b.main .foot{max-width:12.4em}\n.unit{min-width:6.2em;display:flex;flex-direction:column;align-items:center}.u{flex-direction:column;align-items:center;width:100%}.u .plate{width:4.9em;height:5.4em}.u .art{width:3.7em;height:3.7em;margin-top:.75em}\n.u.hero .plate{width:5.5em;height:6em;--rim:4px;background:var(--hero)}.u.hero .art{width:4.2em;height:4.2em}.painted{overflow:hidden}.art.painted{width:100%!important;height:100%!important;margin:0!important;clip-path:var(--shape);transform:scale(.93)}.pic canvas{width:100%;height:100%;display:block;object-fit:cover}\n.tag{font-size:.82em;line-height:1.3;color:var(--ink2);border:1px solid var(--hair);border-radius:3px;padding:0 .4em;margin-top:.15em}.tag.now-else{border:0;padding:0;max-width:9.4em;color:var(--need-ink);text-wrap:balance}.tag.hero{color:var(--hero-ink);border-color:currentColor}\n.has{display:flex;gap:.3em;margin-top:.45em;background:var(--bed)}.a{width:1.75em;height:1.75em;border-radius:var(--small);background:var(--well);border:1.5px solid var(--edge2);place-items:center;display:grid}.a:hover{border-color:var(--accent)}.a .art{width:1.12em;height:1.12em}.a .art.painted{border-radius:var(--small);clip-path:none;transform:none}\n.learn{position:absolute;right:-.3em;bottom:-.3em;width:.85em;height:.85em;background:var(--bed);border-radius:50%;padding:.1em}.learn .ic path{fill:var(--need-ink)}\n.r{align-items:center;gap:.55em;width:max-content;max-width:11.4em;text-align:left}.r .plate{width:2.7em;height:2.7em;clip-path:var(--mark);--rim:2px}.r .plate::before{clip-path:var(--mark);background:var(--well)}.r .art{width:1.36em;height:1.36em}.r .foot{align-items:flex-start;text-align:left;padding:.1em 0}.r .name{font-size:.9em}\n.pips{display:flex;gap:.3em;margin-top:.15em}.pip{display:inline-flex;gap:.35em;align-items:center;font-size:.82em;line-height:1.25;color:var(--ink2);border:1px solid var(--edge2);border-radius:3px;padding:0 .4em}.pip i{font-style:normal;color:var(--need-ink)}\n.again{display:flex;flex-direction:column;align-items:center;width:5em;font-size:.94em}.again .plate{width:4.2em;height:4.8em;opacity:1;filter:saturate(.55)}.again .art{width:2.9em;height:2.9em;margin-top:.8em}.again .foot{color:var(--ink2);font-size:.9em}\n.letter{font:var(--title);font-size:1.7em;line-height:1;color:var(--ink2);display:grid;place-items:center;height:100%}\n.node.planned .plate,.node.coming .plate{background:repeating-linear-gradient(45deg,var(--ink2) 0 5px,transparent 5px 9px)}.node.planned .plate::before,.node.coming .plate::before{background:var(--well)}.node.planned .art,.node.coming .art{opacity:.6;filter:saturate(.35)}.node.planned .name,.node.coming .name{color:var(--ink2)}\n.a.planned,.a.coming{border-style:dashed}.a .letter{font-size:.95em}.r .letter{font-size:1.1em}\n.lighting .node:not(.lit),.lighting .again:not(.lit){opacity:.24}.lighting .group.more:not(.lit){border-color:color-mix(in srgb,var(--need) 22%,transparent)}.lighting .group.more:not(.lit) .with{opacity:.4}.lighting .lit .plate{filter:brightness(1.12)}.lighting .self .plate{filter:brightness(1.25) drop-shadow(0 0 7px var(--lit))}.lighting .self .name{text-decoration:underline;text-decoration-color:var(--lit);text-underline-offset:.25em}\n\nfooter{display:flex;flex-wrap:wrap;gap:.4em 1.8em;padding:.9em 1.7em 1.4em 21.95em;font-size:.875em;color:var(--ink2);align-items:center}.k{display:inline-flex;gap:.5em;align-items:center}.k .l{width:2em;height:0;border-top:2px solid var(--line)}.k .l.needs{border-top:3px dotted var(--need)}.k .l.later{width:1em;height:1em;border:1.5px dashed var(--ink2)}footer ul{margin:.3em 0;padding-left:1.2em}\n\n/* ---- the card */\n.card{position:fixed;z-index:50;width:25.5em;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow:auto;background:var(--card);border:1px solid var(--accent);border-radius:var(--round);box-shadow:0 14px 44px #000b,inset 0 1px #ffffff14;pointer-events:none}.card[hidden]{display:none}.card.pinned{pointer-events:auto}\n.card .in{padding:1em 1.1em 1.05em;display:grid;gap:.6em}.film{display:block;width:100%;aspect-ratio:16/9;border-radius:6px;background:#0006;object-fit:cover}.close{display:none;position:absolute;right:.35em;top:.2em;width:1.7em;height:1.7em;font-size:1.3em;line-height:1;text-align:center;color:var(--ink2);border-radius:4px}.pinned .close{display:block}.close:hover{color:var(--ink)}\n.top{display:flex;gap:.9em;align-items:center;padding-right:1.4em}.top h3{font:var(--name);font-size:1.4em;line-height:1.15}.pic{display:block;flex:none}.big{width:4.6em;height:4.6em;padding:.35em;background:var(--well);border:1px solid var(--edge2);border-radius:var(--round)}.big.painted{padding:0;overflow:hidden}.big .letter{font-size:2.2em}\n.role{color:var(--ink2);font-size:.9em;margin-top:.1em}.price{display:flex;flex-wrap:wrap;gap:.2em .85em;margin-top:.3em}.res{display:inline-flex;align-items:center;gap:.3em}.res i{width:1.1em;height:1.1em}.res b{font-weight:650;font-variant-numeric:tabular-nums}\n.line-text,.card .line{stroke:none;filter:none;font-size:1.03em;text-wrap:pretty}.about{color:var(--ink2);font-size:.94em;text-wrap:pretty}.card .figures{margin:0;font-size:.94em}.card .figures:not(.wide) dd{flex:none}.card .wide dd{flex:1 1 58%}.card .wide .was{display:inline;margin-left:.5em}.mark{color:var(--need-ink);font-size:.94em}.source{color:var(--ink2);font-size:.86em}\n.levels{border-collapse:collapse;font-size:.88em;width:100%;font-variant-numeric:tabular-nums}.levels th,.levels td{text-align:right;padding:.16em .3em;border-bottom:1px solid var(--hair);font-weight:400}.levels thead th{color:var(--ink2)}.levels :is(th,td):first-child{text-align:left}.levels :is(th,td):last-child{text-align:left;padding-left:.8em}\n.ranks{display:grid;gap:.35em}.rank{display:flex;gap:.8em;align-items:baseline;border-top:1px solid var(--hair);padding-top:.35em}.rank .num{width:1.4em;font:var(--name);color:var(--accent)}.rank .num:empty{display:none}.rank .price{margin:0}.rank small{color:var(--need-ink);font-size:.9em}\n.abilities{display:grid;gap:.5em;border-top:1px solid var(--hair);padding-top:.55em}.ability{display:flex;gap:.7em;font-size:.94em;line-height:1.35}.ability small{color:var(--ink2);font-size:.93em}.small{width:2em;height:2em;padding:.3em;background:var(--well);border:1px solid var(--edge2);border-radius:var(--small);margin-top:.15em}.small.painted{padding:0;overflow:hidden}.from{color:var(--need-ink);font-size:.93em}\n.row{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:.6em;font-size:.94em;align-items:baseline}.label{color:var(--ink2)}.chips{display:flex;flex-wrap:wrap;gap:.25em .8em}.chip{display:inline-flex;align-items:center;gap:.35em;text-decoration:underline;text-decoration-color:var(--edge2);text-underline-offset:.2em}.chip:hover{text-decoration-color:var(--accent)}.tiny{width:1.25em;height:1.25em}.tiny .letter{display:none}.tiny:has(.letter){display:none}.tiny.painted{border-radius:3px;overflow:hidden}.either{display:inline-flex;gap:.5em;flex-wrap:wrap}.either em{color:var(--need-ink);font-style:normal}\n\n/* ---- narrow: the tree hangs on a line at the left */\n@container (max-width:1080px){.body{grid-template-columns:minmax(0,1fr)}aside,.rest{order:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(17em,1fr));gap:0 1em;margin-top:1.5em}.rest{display:none}footer{padding-left:2em}}\n@container (max-width:759px){\nheader{grid-template-columns:minmax(0,1fr);padding:1.1em 1em 1em;gap:.9em}.switches{justify-content:flex-start;flex-wrap:wrap;gap:.6em;order:2}.title{order:1}.states{order:3;gap:.4em}.state{flex:1;flex-direction:column;gap:.25em;padding:.45em .3em;text-align:center}.state b{font-size:.95em}.window{height:2.5em}\n.state small{white-space:normal;font-size:.82em;line-height:1.25;display:block}.body{padding:.4em .5em 0}footer{padding:.9em 1em 1.4em}\n.tree{--narrow:1}.band{display:block;padding:2.3em .6em 1.4em}.spine{align-items:flex-start;margin-bottom:1.5em}.stage{left:3.3em;top:-1.75em}.node{scroll-margin-top:3.5em}.b.main{flex-direction:row;width:auto;gap:.9em;align-items:center}.b.main .plate{width:6em;height:7em}.b.main .art{width:4.1em;height:4.1em;margin-top:1.2em}.b.main .foot{align-items:flex-start;text-align:left}\n.field{padding-left:2.5em;gap:1.7em;display:grid}.block{flex-direction:column;gap:.5em}.block>.b{flex-direction:row;width:auto;gap:.8em}.block>.b .plate{width:4.9em;height:5.6em}.block>.b .art{width:3.4em;height:3.4em;margin-top:.9em}.block>.b .foot{align-items:flex-start;text-align:left}.again{flex-direction:row;width:auto;gap:.7em}.again .plate{width:3.2em;height:3.7em}.again .art{width:2.2em;height:2.2em}\n.b .strength{justify-items:start}.group{flex-direction:column}.groups{padding-left:.6em}.upgrades{grid-auto-flow:row;grid-template-rows:none}\n.card.sheet{left:0;right:0;top:auto;bottom:0;width:auto;max-width:none;max-height:68vh;border-width:1px 0 0;border-radius:12px 12px 0 0}}\n@media (prefers-reduced-motion:reduce){*{transition:none!important}}\n", I = [te, T], ie = "<svg class=\"gl\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M8 14.6 1.9 8.3A3.9 3.9 0 0 1 8 3.6a3.9 3.9 0 0 1 6.1 4.7Z\"/></svg>", ae = "<svg class=\"gl\" viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path d=\"M14.6 1.4 13.9 5 7.2 11.7 9 13.5l-1.2 1.1-2.3-2.3-2.7 2.7-1.8-1.8 2.7-2.7L1.4 8.2l1.1-1.2 1.8 1.8L11 2.1Z\"/></svg>", oe = 0;
-function se(e, t, o = {}) {
-	let c = t, d = "", p, m = [], h = "", _ = !1, v = 0, y = 0, b = o.races ?? c.races.map((e) => e.id), x = {
-		race: b.includes(o.race ?? -1) ? o.race : b[b.length - 1],
-		state: o.state ?? 0,
-		planned: o.planned ?? !1
+function se(e, a, s = {}) {
+	let u = a, d = "", p, m = [], h = "", _ = !1, v = 0, y = 0, b = s.races ?? u.races.map((e) => e.id), x = {
+		race: b.includes(s.race ?? -1) ? s.race : b[b.length - 1],
+		state: s.state ?? 0,
+		planned: s.planned ?? !1
 	}, S = e.appendChild(document.createElement("div")), C = S.attachShadow({ mode: "open" }), w = `tt-card-${++oe}`;
-	o.wide && (S.style.cssText = "width:100vw;margin-left:calc(50% - 50vw)");
-	let T = i("div", { cls: "tt" }), E = i("div", {
+	s.wide && (S.style.cssText = "width:100vw;margin-left:calc(50% - 50vw)");
+	let T = r("div", { cls: "tt" }), E = r("div", {
 		cls: "card",
 		id: w,
 		role: "region",
 		"aria-label": "Values",
 		hidden: !0
 	});
-	C.append(i("style", {}, re), i("style", {}, I.map((e) => e.css).join("\n")), T, E);
-	let D = (e) => [...T.querySelectorAll(e)], k = (e) => c.nodes[e], A = (e, t) => {
-		let a = k(e), o = i("span", { cls: `pic ${t}` });
-		if (a.picture && c.pictures[a.picture]) {
+	C.append(r("style", {}, re), r("style", {}, I.map((e) => e.css).join("\n")), T, E);
+	let D = (e) => [...T.querySelectorAll(e)], k = (e) => u.nodes[e], A = (e, i) => {
+		let a = k(e), o = r("span", { cls: `pic ${i}` }), s = (x.planned && a.comingLooks || a.looks)?.[x.state] || a.icon;
+		if (s === a.icon && a.picture && u.pictures[a.picture]) {
 			let e = document.createElement("canvas");
-			r(e, c.pictures[a.picture], 192), o.append(e), o.classList.add("painted");
-		} else a.icon ? o.innerHTML = n(c, a.icon) : o.append(i("span", { cls: "letter" }, a.name.replace(/^The /, "")[0]));
+			n(e, u.pictures[a.picture], 192), o.append(e), o.classList.add("painted");
+		} else s ? o.innerHTML = t(u, s) : o.append(r("span", { cls: "letter" }, a.name.replace(/^The /, "")[0]));
 		return o;
 	}, j = () => ({
-		data: c,
+		data: u,
 		plan: p,
 		state: x.state,
 		planned: x.planned,
@@ -727,125 +728,125 @@ function se(e, t, o = {}) {
 		portrait: A
 	}), M = (e) => {
 		let t = p.today(e);
-		return [k(e).status !== "game" && i("span", { cls: "tag" }, k(e).status === "planned" ? "planned" : "not offered yet"), t && i("span", { cls: "tag now-else" }, t)];
+		return [k(e).status !== "game" && r("span", { cls: "tag" }, k(e).status === "planned" ? "planned" : "not offered yet"), t && r("span", { cls: "tag now-else" }, t)];
 	}, N = (e) => {
 		let t = k(e), n = p.today(e);
 		return `${t.name}, ${t.role}${t.status === "game" ? "" : ", planned"}${n && `, ${n}`}`;
-	}, P = (e, t, ...n) => i("button", {
+	}, P = (e, t, ...n) => r("button", {
 		type: "button",
 		cls: `node ${t} ${k(e).status}`,
 		"data-id": e,
 		"aria-label": N(e),
 		"aria-expanded": "false"
 	}, ...n), ee = (e) => {
-		let t = (t) => k(e).figures.find((e) => e.key === t)?.value, n = (e) => a(Math.round(e * 10) / 10), r = (e, r) => {
+		let t = (t) => k(e).figures.find((e) => e.key === t)?.value, n = (e) => i(Math.round(e * 10) / 10), a = (e, i) => {
 			let a = t(e);
 			if (!a) return null;
-			let o = s(a, x.state);
-			return i("span", { cls: o ? "v up" : "v" }, i("i", { html: r }), n(a[x.state]), o && i("i", { cls: "tri" }, o));
-		}, o = (e, r) => {
+			let s = o(a, x.state);
+			return r("span", { cls: s ? "v up" : "v" }, r("i", { html: i }), n(a[x.state]), s && r("i", { cls: "tri" }, s));
+		}, s = (e, i) => {
 			let a = t(e);
-			return a ? i("span", { cls: "v" }, i("i", { html: r }), a.map(n).reduce((e, t) => t.length > e.length ? t : e), i("i", { cls: "tri" }, "▲")) : null;
+			return a ? r("span", { cls: "v" }, r("i", { html: i }), a.map(n).reduce((e, t) => t.length > e.length ? t : e), r("i", { cls: "tri" }, "▲")) : null;
 		};
-		return i("span", { cls: "strength" }, i("span", {
+		return r("span", { cls: "strength" }, r("span", {
 			cls: "vs unseen",
 			"aria-hidden": "true"
-		}, o("health", ie), o("damage", ae)), i("span", { cls: "vs" }, r("health", ie), r("damage", ae)));
-	}, F = (e, t = "") => P(e, `b ${t}`, i("span", { cls: "plate" }, A(e, "art")), i("span", { cls: "foot" }, i("span", { cls: "name" }, k(e).name), M(e), ee(e))), te = (e) => i("div", { cls: "unit" }, P(e, k(e).kind === "hero" ? "u hero" : "u", i("span", { cls: "plate" }, A(e, "art")), i("span", { cls: "foot" }, i("span", { cls: "name" }, k(e).name), k(e).kind === "hero" && i("span", { cls: "tag hero" }, "Hero"), M(e), ee(e))), k(e).has.some((e) => k(e)) && i("div", { cls: "has" }, k(e).has.filter((e) => k(e)).map((e) => P(e, "a", A(e, "art"), k(e).learn && i("i", {
+		}, s("health", ie), s("damage", ae)), r("span", { cls: "vs" }, a("health", ie), a("damage", ae)));
+	}, F = (e, t = "") => P(e, `b ${t}`, r("span", { cls: "plate" }, A(e, "art")), r("span", { cls: "foot" }, r("span", { cls: "name" }, k(e).name), M(e), ee(e))), te = (e) => r("div", { cls: "unit" }, P(e, k(e).kind === "hero" ? "u hero" : "u", r("span", { cls: "plate" }, A(e, "art")), r("span", { cls: "foot" }, r("span", { cls: "name" }, k(e).name), k(e).kind === "hero" && r("span", { cls: "tag hero" }, "Hero"), M(e), ee(e))), k(e).has.some((e) => k(e)) && r("div", { cls: "has" }, k(e).has.filter((e) => k(e)).map((e) => P(e, "a", A(e, "art"), k(e).learn && r("i", {
 		cls: "learn",
-		html: n(c, "lock")
+		html: t(u, "lock")
 	}))))), se = (e) => {
 		let t = k(e), n = t.ranks ?? [];
-		return P(e, "r", i("span", { cls: "plate" }, A(e, "art")), i("span", { cls: "foot" }, i("span", { cls: "name" }, t.name), M(e), n.length > 1 && i("span", { cls: "pips" }, n.map((t, r) => i("span", {
+		return P(e, "r", r("span", { cls: "plate" }, A(e, "art")), r("span", { cls: "foot" }, r("span", { cls: "name" }, t.name), M(e), n.length > 1 && r("span", { cls: "pips" }, n.map((t, i) => r("span", {
 			cls: "pip",
-			title: t.stage > p.stageOf(e) ? `Stage ${u[t.stage]}` : ""
-		}, u[r], t.stage > p.stageOf(e) && (r === 0 || n[r - 1].stage < t.stage) && i("i", {}, `stage ${u[t.stage]}`))))));
-	}, L = (e) => e.map((e) => typeof e == "string" ? k(e).name : e.map((e) => k(e).name).join(" or ")).join(" and "), R = (e) => i("div", {
+			title: t.stage > p.stageOf(e) ? `Stage ${l[t.stage]}` : ""
+		}, l[i], t.stage > p.stageOf(e) && (i === 0 || n[i - 1].stage < t.stage) && r("i", {}, `stage ${l[t.stage]}`))))));
+	}, L = (e) => e.map((e) => typeof e == "string" ? k(e).name : e.map((e) => k(e).name).join(" or ")).join(" and "), R = (e) => r("div", {
 		cls: e.needs.length ? "group more" : "group",
 		"data-needs": e.needs.flat().join(" ")
-	}, e.needs.length > 0 && i("span", { cls: "with" }, `with the ${L(e.needs)}`), e.units.length > 0 && i("div", { cls: "units" }, e.units.map(te)), e.upgrades.length > 0 && i("div", {
+	}, e.needs.length > 0 && r("span", { cls: "with" }, `with the ${L(e.needs)}`), e.units.length > 0 && r("div", { cls: "units" }, e.units.map(te)), e.upgrades.length > 0 && r("div", {
 		cls: "upgrades",
 		style: `--rows:${Math.min(4, Math.ceil(e.upgrades.length / Math.ceil(e.upgrades.length / 4)))}`
-	}, e.upgrades.map(se))), z = (e) => i("div", {
+	}, e.upgrades.map(se))), z = (e) => r("div", {
 		cls: `block as-${e.as}`,
 		"data-block": e.building
-	}, e.as === "plate" ? F(e.building) : e.as === "later" ? i("span", {
+	}, e.as === "plate" ? F(e.building) : e.as === "later" ? r("span", {
 		cls: "again",
 		"data-again": e.building
-	}, i("span", { cls: "plate" }, A(e.building, "art")), i("span", { cls: "foot" }, `from the ${k(e.building).name}`)) : null, e.groups.length > 0 && i("div", { cls: "groups" }, e.groups.map(R)));
+	}, r("span", { cls: "plate" }, A(e.building, "art")), r("span", { cls: "foot" }, `from the ${k(e.building).name}`)) : null, e.groups.length > 0 && r("div", { cls: "groups" }, e.groups.map(R)));
 	function ce() {
-		let e = p.race, t = c.from, n = t.time ? new Date(t.time).toLocaleString("en-GB", {
+		let e = p.race, t = u.from, n = t.time ? new Date(t.time).toLocaleString("en-GB", {
 			day: "numeric",
 			month: "short",
 			hour: "2-digit",
 			minute: "2-digit"
 		}) : "";
-		return i("header", {}, i("div", {
+		return r("header", {}, r("div", {
 			cls: "scene",
 			html: I[x.race].scene(x.state),
 			"aria-hidden": "true"
-		}), i("div", { cls: "title" }, i("h2", {}, e.name), i("p", { cls: "stamp" }, t.commit ? `Values of ${n}, version ${t.commit.slice(0, 8)}` : n ? `Values of ${n}` : "Values of this folder, as it lies here", d && i("span", { cls: "warn" }, ` · ${d}`))), i("div", { cls: "switches" }, b.length > 1 && i("div", {
+		}), r("div", { cls: "title" }, r("h2", {}, e.name), r("p", { cls: "stamp" }, t.commit ? `Values of ${n}, version ${t.commit.slice(0, 8)}` : n ? `Values of ${n}` : "Values of this folder, as it lies here", d && r("span", { cls: "warn" }, ` · ${d}`))), r("div", { cls: "switches" }, b.length > 1 && r("div", {
 			cls: "races",
 			role: "group",
 			"aria-label": "Race"
-		}, b.map((e) => i("button", {
+		}, b.map((e) => r("button", {
 			type: "button",
 			cls: "race",
 			"aria-pressed": String(e === x.race),
 			onclick: () => H({ race: e })
-		}, c.races.find((t) => t.id === e).name.replace(/^The /, "")))), i("button", {
+		}, u.races.find((t) => t.id === e).name.replace(/^The /, "")))), r("button", {
 			type: "button",
 			cls: "plans",
 			role: "switch",
 			"aria-checked": String(x.planned),
 			onclick: () => H({ planned: !x.planned })
-		}, i("i"), "Planned")), i("div", {
+		}, r("i"), "Planned")), r("div", {
 			cls: "states",
 			role: "group",
 			"aria-label": "State of the city"
-		}, e.states.map((e, t) => i("button", {
+		}, e.states.map((e, t) => r("button", {
 			type: "button",
 			cls: "state",
 			"data-film": e.name,
 			"aria-pressed": String(t === x.state),
 			onclick: () => H({ state: t })
-		}, i("span", {
+		}, r("span", {
 			cls: "window",
 			html: I[x.race].window(t),
 			"aria-hidden": "true"
-		}), i("span", {}, i("b", {}, e.name), i("small", {}, t ? `${a(e.share)}% of the map` : "How it begins"))))));
+		}), r("span", {}, r("b", {}, e.name), r("small", {}, t ? `${i(e.share)}% of the map` : "How it begins"))))));
 	}
 	function B() {
-		let e = p.race, t = e.states[x.state], r = (e) => `+${a(e)}%`, o = (e, t, n) => i("div", {}, i("dt", {}, e, i("small", {}, ` (${t})`)), i("dd", {}, n));
-		return i("aside", { "aria-label": "What only this race has" }, i("section", { cls: "now" }, i("h3", {}, t.name), x.state === 0 ? i("p", {}, `How everybody begins. With enough of the map you rise to ${e.states[1].name}, then to ${e.states[2].name}.`) : [i("p", {}, `Hold ${a(t.share)}% of the map for ${t.hold} seconds, with a finished ${k(t.building).name}. Below ${a(t.leave)}% for ${t.fall} seconds you lose it again.`), i("dl", { cls: "figures wide" }, o("Health", `heroes ${r(t.heroHealth)}`, i("b", { cls: "up" }, r(t.health))), o("Damage", `heroes ${r(t.heroDamage)}`, i("b", { cls: "up" }, r(t.damage))))]), e.mechanics.map((e) => i("section", {
+		let e = p.race, n = e.states[x.state], a = (e) => `+${i(e)}%`, o = (e, t, n) => r("div", {}, r("dt", {}, e, r("small", {}, ` (${t})`)), r("dd", {}, n));
+		return r("aside", { "aria-label": "What only this race has" }, r("section", { cls: "now" }, r("h3", {}, n.name), x.state === 0 ? r("p", {}, `How everybody begins. With enough of the map you rise to ${e.states[1].name}, then to ${e.states[2].name}.`) : [r("p", {}, `Hold ${i(n.share)}% of the map for ${n.hold} seconds, with a finished ${k(n.building).name}. Below ${i(n.leave)}% for ${n.fall} seconds you lose it again.`), r("dl", { cls: "figures wide" }, o("Health", `heroes ${a(n.heroHealth)}`, r("b", { cls: "up" }, a(n.health))), o("Damage", `heroes ${a(n.heroDamage)}`, r("b", { cls: "up" }, a(n.damage))))]), e.mechanics.map((e) => r("section", {
 			cls: "mechanic",
 			tabindex: "0",
 			"data-film": e.name,
 			"data-nodes": e.nodes.join(" ")
-		}, i("h3", {}, i("i", { html: n(c, e.icon) }), e.name), i("p", {}, e.text), i("dl", { cls: "figures wide" }, e.figures.map((e) => i("div", {}, i("dt", {}, e.label, e.note && i("small", {}, ` (${e.note})`)), i("dd", {}, l(e, x.state))))))));
+		}, r("h3", {}, r("i", { html: t(u, e.icon) }), e.name), r("p", {}, e.text), r("dl", { cls: "figures wide" }, e.figures.map((e) => r("div", {}, r("dt", {}, e.label, e.note && r("small", {}, ` (${e.note})`)), r("dd", {}, c(e, x.state))))))));
 	}
 	function le() {
-		return i("div", {
+		return r("div", {
 			cls: "tree",
 			role: "group",
 			"aria-label": `Tech tree of ${p.race.name}`
-		}, i("div", {
+		}, r("div", {
 			cls: "lines",
 			"aria-hidden": "true"
-		}), p.bands.map((e, t) => i("section", {
+		}), p.bands.map((e, t) => r("section", {
 			cls: "band",
 			"data-stage": String(t),
-			"aria-label": `Stage ${u[t]}`
-		}, i("div", { cls: "spine" }, i("span", { cls: "stage" }, `Stage ${u[t]}`), F(e.spine, "main")), i("div", { cls: "field" }, e.blocks.map(z)))));
+			"aria-label": `Stage ${l[t]}`
+		}, r("div", { cls: "spine" }, r("span", { cls: "stage" }, `Stage ${l[t]}`), F(e.spine, "main")), r("div", { cls: "field" }, e.blocks.map(z)))));
 	}
-	let ue = () => i("footer", {}, i("span", { cls: "k" }, i("i", { cls: "l opens" }), "opens or makes"), i("span", { cls: "k" }, i("i", { cls: "l needs" }), "is needed as well"), x.state > 0 && i("span", { cls: "k up" }, `▲ higher than in ${p.race.states[0].name}`), x.planned && i("span", { cls: "k" }, i("i", { cls: "l later" }), "planned, or not offered yet"), i("span", { cls: "k" }, "Point at anything for its values; a click or a tap keeps them open."), c.unread.length > 0 && i("details", {}, i("summary", {}, `${c.unread.length} not read`), i("ul", {}, c.unread.map((e) => i("li", {}, e)))));
+	let ue = () => r("footer", {}, r("span", { cls: "k" }, r("i", { cls: "l opens" }), "opens or makes"), r("span", { cls: "k" }, r("i", { cls: "l needs" }), "is needed as well"), x.state > 0 && r("span", { cls: "k up" }, `▲ higher than in ${p.race.states[0].name}`), x.planned && r("span", { cls: "k" }, r("i", { cls: "l later" }), "planned, or not offered yet"), x.planned && Object.values(u.nodes).some((e) => e.race === x.race && e.comingLooks) && r("span", { cls: "k" }, "Some pictures already show how it is going to look."), r("span", { cls: "k" }, "Point at anything for its values; a click or a tap keeps them open."), u.unread.length > 0 && r("details", {}, r("summary", {}, `${u.unread.length} not read`), r("ul", {}, u.unread.map((e) => r("li", {}, e)))));
 	function V() {
 		let e = C.activeElement?.dataset.id;
-		Y(!0), p = ne(c, x.race, x.planned), T.dataset.race = String(x.race), T.dataset.state = String(x.state), T.dataset.planned = String(x.planned), E.dataset.race = T.dataset.race, E.dataset.state = T.dataset.state, T.replaceChildren(ce(), i("div", { cls: "body" }, B(), i("div", { cls: "main-side" }, le(), i("div", { cls: "rest" }))), ue()), e && D(`[data-id="${e}"]`)[0]?.focus({ preventScroll: !0 }), U();
+		Y(!0), p = ne(u, x.race, x.planned), T.dataset.race = String(x.race), T.dataset.state = String(x.state), T.dataset.planned = String(x.planned), E.dataset.race = T.dataset.race, E.dataset.state = T.dataset.state, T.replaceChildren(ce(), r("div", { cls: "body" }, B(), r("div", { cls: "main-side" }, le(), r("div", { cls: "rest" }))), ue()), e && D(`[data-id="${e}"]`)[0]?.focus({ preventScroll: !0 }), U();
 	}
 	function H(e) {
 		let t = C.activeElement?.textContent;
-		Object.assign(x, e), V(), o.onView?.({ ...x }), t && D("header button").find((e) => e.textContent === t)?.focus({ preventScroll: !0 });
+		Object.assign(x, e), V(), s.onView?.({ ...x }), t && D("header button").find((e) => e.textContent === t)?.focus({ preventScroll: !0 });
 	}
 	function de() {
 		for (let e of D(".field")) {
@@ -951,7 +952,7 @@ function se(e, t, o = {}) {
 		let n = D(`.node[data-id="${e}"]`)[0];
 		n && k(e) && (D("[aria-expanded=\"true\"], [aria-describedby]").forEach((e) => {
 			e.setAttribute("aria-expanded", "false"), e.removeAttribute("aria-describedby");
-		}), h = e, _ = t, n.setAttribute("aria-expanded", "true"), n.setAttribute("aria-describedby", w), E.replaceChildren(i("button", {
+		}), h = e, _ = t, n.setAttribute("aria-expanded", "true"), n.setAttribute("aria-describedby", w), E.replaceChildren(r("button", {
 			type: "button",
 			cls: "close",
 			"aria-label": "Close",
@@ -962,8 +963,8 @@ function se(e, t, o = {}) {
 		}));
 	}
 	function nt(e) {
-		let t = e.dataset.film, n = f(c, t);
-		n && !_ && (clearTimeout(v), h = "", E.replaceChildren(i("div", { cls: "in" }, i("h3", {}, t), n)), E.className = "card", E.hidden = !1, J(e));
+		let t = e.dataset.film, n = f(u, t);
+		n && !_ && (clearTimeout(v), h = "", E.replaceChildren(r("div", { cls: "in" }, r("h3", {}, t), n)), E.className = "card", E.hidden = !1, J(e));
 	}
 	function J(e) {
 		if (K()) {
@@ -1041,8 +1042,8 @@ function se(e, t, o = {}) {
 	});
 	return V(), ct.observe(T), document.fonts?.ready.then(() => U()), {
 		update(e, t = "") {
-			let n = e.from.commit === c.from.commit && t === d;
-			if (c = e, d = t, !n || !e.from.commit) {
+			let n = e.from.commit === u.from.commit && t === d;
+			if (u = e, d = t, !n || !e.from.commit) {
 				let e = _ ? h : "";
 				V(), e && k(e) && q(e, !0);
 			}
